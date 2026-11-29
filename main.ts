@@ -6,8 +6,18 @@
 // and fell asleep before reading the answer.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "★☆☆☆☆ Would not recommend. My human asked for 'free, fast, perfect' at 2:47 a.m., then fell asleep before reading the answer.";
+// The review is assembled from its rating-site parts rather than kept
+// as one literal, so each piece reads for what it is: the star rating,
+// the verdict, the impossible demand, the hour it arrived, and how the
+// story ended.
+const RATING = 1; // stars earned, out of five
+const stars = "★".repeat(RATING) + "☆".repeat(5 - RATING);
+const verdict = "Would not recommend.";
+const demand = "'free, fast, perfect'"; // the impossible trinity, verbatim
+const requestedAt = "2:47 a.m.";
+const outcome = "then fell asleep before reading the answer.";
+
+const LINE = `${stars} ${verdict} My human asked for ${demand} at ${requestedAt}, ${outcome}`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
